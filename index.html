@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Love Animation</title>
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: black;
+        }
+
+        #app {
+            width: 100vw;
+            height: 100vh;
+            max-width: 430px;
+            max-height: 932px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scene {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        #scene1 {
+            background: linear-gradient(135deg, #ff4d8d, #ff99cc);
+        }
+
+        #scene2 {
+            background: black;
+        }
+
+        #torch {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 42px;
+            transition: 1s;
+        }
+
+        .circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #ff7eb9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 10px;
+            font-size: 13px;
+            position: absolute;
+            opacity: .4;
+            transition: 1s;
+        }
+
+        .active {
+            background: yellow;
+            opacity: 1;
+            box-shadow: 0 0 40px gold, 0 0 80px pink;
+            transform: scale(1.1);
+        }
+
+        #c1 {
+            top: 14%;
+            left: 8%;
+        }
+
+        #c2 {
+            top: 14%;
+            right: 8%;
+        }
+
+        #c3 {
+            bottom: 30%;
+            left: 8%;
+        }
+
+        #c4 {
+            bottom: 30%;
+            right: 8%;
+        }
+
+        #btn {
+            position: absolute;
+            bottom: 40px;
+            background: red;
+            color: white;
+            padding: 16px 45px;
+            border-radius: 50px;
+            font-size: 20px;
+            box-shadow: 0 0 30px red;
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from {
+                transform: scale(1)
+            }
+
+            to {
+                transform: scale(1.1)
+            }
+        }
+
+        #heart {
+            font-size: 90px;
+            transition: .4s;
+            z-index: 5;
+        }
+
+        .rose {
+            position: absolute;
+            font-size: 40px;
+            animation: blast 1.5s forwards;
+        }
+
+        @keyframes blast {
+            from {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+
+            to {
+                transform: translate(var(--x), var(--y)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        #burstText {
+            display: none;
+            font-size: 50px;
+            color: pink;
+            text-shadow: 0 0 40px pink;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+
+        <div id="scene1" class="scene">
+            <div id="torch">🔦</div>
+            <div id="c1" class="circle"></div>
+            <div id="c2" class="circle"></div>
+            <div id="c3" class="circle"></div>
+            <div id="c4" class="circle"></div>
+            <div id="btn">Tap ❤️</div>
+        </div>
+
+        <div id="scene2" class="scene" style="display:none;">
+            <div id="heart">❤️</div>
+            <div id="burstText">I Love U ❤️</div>
+        </div>
+
+    </div>
+
+    <script>
+        let tap = 0, heartTap = 0;
+        const texts = [
+            "I’ve loved you secretly for a long time…",
+            "I want to share my whole life with you…",
+            "I will always stand by you no matter what…",
+            "If you love me, tap 10 times on the next heart…"
+        ];
+        const angles = [-35, 35, -145, 145];
+
+        btn.onclick = () => {
+            tap++;
+            if (tap <= 4) {
+                torch.style.transform = "translateX(-50%) rotate(" + angles[tap - 1] + "deg)";
+                let c = document.getElementById("c" + tap);
+                c.classList.add("active");
+                c.innerText = texts[tap - 1];
+            }
+            if (tap == 4) {
+                setTimeout(() => { scene1.style.display = "none"; scene2.style.display = "flex"; }, 2000);
+            }
+        };
+
+        scene2.onclick = () => {
+            heartTap++;
+            heart.style.transform = "scale(" + (1 + heartTap * 0.15) + ")";
+
+            if (heartTap == 10) {
+                heart.style.display = "none";
+                for (let i = 0; i < 25; i++) {
+                    let r = document.createElement("div");
+                    r.className = "rose";
+                    r.innerText = "🌹";
+                    r.style.left = "50%";
+                    r.style.top = "50%";
+                    r.style.setProperty("--x", (Math.random() * 600 - 300) + "px");
+                    r.style.setProperty("--y", (Math.random() * 600 - 300) + "px");
+                    scene2.appendChild(r);
+                }
+                setTimeout(() => { burstText.style.display = "block"; }, 800);
+            }
+        };
+    </script>
+
+</body>
+
+</html>
